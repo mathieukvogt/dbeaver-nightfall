@@ -1,0 +1,527 @@
+/* Nightfall for DBeaver
+ * Generated from src/theme.css.tmpl by src/build.py.
+ *
+ * Structure and macOS workarounds adapted from jeremiealvin/dbeaver-catppuccin (MIT).
+ * Colours from primer/github-vscode-theme (MIT).
+ *
+ * DBeaver ties its own dark stylesheets to the built-in Dark theme, so every
+ * colour they set is set again here.
+ */
+
+/* --- Text editor preferences --- */
+
+IEclipsePreferences#org-eclipse-ui-editors:org-eclipse-ui-themes {
+    preferences:
+        'AbstractTextEditor.Color.Background.SystemDefault=false'
+        'AbstractTextEditor.Color.Foreground.SystemDefault=false'
+        'AbstractTextEditor.Color.SelectionBackground.SystemDefault=false'
+        'AbstractTextEditor.Color.SelectionForeground.SystemDefault=false'
+        'AbstractTextEditor.Color.Background=$canvas_rgb'
+        'AbstractTextEditor.Color.Foreground=$fg_rgb'
+        'AbstractTextEditor.Color.SelectionBackground=$selection_rgb'
+        'AbstractTextEditor.Color.SelectionForeground=$fg_rgb'
+        'AbstractTextEditor.Color.FindScope=$find_scope_rgb'
+        'currentLineColor=$line_hl_rgb'
+        'lineNumberColor=$fg_subtle_rgb'
+        'printMarginColor=$neutral_rgb'
+        'hyperlinkColor.SystemDefault=false'
+        'hyperlinkColor=$accent_rgb'
+        'occurrenceIndicationColor=$word_hl_rgb'
+        'writeOccurrenceIndicationColor=$word_hl_strong_rgb'
+        'searchResultIndicationColor=$find_hl_rgb'
+        'filteredSearchResultIndicationColor=$find_scope_rgb'
+        'matchingTagIndicationColor=$word_hl_strong_rgb'
+        'asOccurencesIndicationColor=$word_hl_strong_rgb'
+        'spellingIndicationColor=$red_rgb'
+        'infoIndicationColor=$accent_rgb'
+        'deletionIndicationColor=$red_rgb'
+        'breakpointIndicationColor=$red_rgb'
+        'currentIPColor=$fg_subtle_rgb'
+        'secondaryIPColor=$fg_subtle_rgb'
+        'overrideIndicatorColor=$green_rgb'
+        'linked.slave.color=$accent_rgb'
+        'org.eclipse.ui.editors.stickyLinesSeparatorColor=$border_rgb'
+}
+
+IEclipsePreferences#org-eclipse-ui-workbench:org-eclipse-draw2d {
+    preferences:
+        'org.eclipse.gef.color.line.foreground=$border_strong_rgb'
+}
+
+/* --- SQL editor --- */
+
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-text-background { color: $canvas; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-text-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-disabled-background { color: $overlay; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-keyword-foreground { color: $red_light; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-datatype-foreground { color: $blue; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-function-foreground { color: $purple; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-string-foreground { color: $blue_pale; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-number-foreground { color: $blue; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-comment-foreground { color: $fg_muted; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-delimiter-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-parameter-foreground { color: $orange; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-sqlVariable-foreground { color: $orange; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-command-foreground { color: $purple_mid; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-semanticError-foreground { color: $red_pale; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-table-foreground { color: $orange; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-table-alias-foreground { color: $orange; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-column-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-column-derived-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-schema-foreground { color: $green_light; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-composite-field-foreground { color: $blue; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-aiSuggestion-foreground { color: $fg_subtle; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-aiSuggestion-background { color: $ai_bg; }
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-warning-foreground { color: $yellow; }
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-error-foreground { color: $red; }
+
+/* --- Result grid --- */
+
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-background { color: $overlay; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-border { color: $border; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-selected-background { color: $list_sel; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-odd-background { color: $row_alt; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-lines-normal { color: $neutral; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-lines-selected { color: $border_strong; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-selection-background { color: $selection; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-selection-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-preview-background { color: $inset; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-null-foreground { color: $fg_subtle; }
+/* values use the colour of the same literal in the SQL editor */
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-string-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-numeric-foreground { color: $blue; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-datetime-foreground { color: $blue_pale; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-boolean-foreground { color: $blue; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-binary-foreground { color: $fg_muted; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-new-background { color: $cell_new; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-modified-background { color: $cell_modified; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-deleted-background { color: $cell_deleted; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-error-background { color: $cell_error; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-matched-background { color: $cell_matched; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-readonly-background { color: $cell_readonly; }
+ColorDefinition#org-jkiss-dbeaver-color-readOnly-foreground { color: $fg_muted; }
+
+/* --- Transactions, hex and XML editors, navigator --- */
+
+ColorDefinition#org-jkiss-dbeaver-txn-color-committed-background { color: $txn_committed; }
+ColorDefinition#org-jkiss-dbeaver-txn-color-transaction-background { color: $txn_transaction; }
+ColorDefinition#org-jkiss-dbeaver-txn-color-reverted-background { color: $txn_reverted; }
+ColorDefinition#org-jkiss-dbeaver-hex-editor-color-caret { color: $accent; }
+ColorDefinition#org-jkiss-dbeaver-hex-editor-color-text { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-xml-editor-color-tag { color: $green_light; }
+ColorDefinition#org-jkiss-dbeaver-xml-editor-color-text { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-xml-editor-color-comment { color: $fg_muted; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-transient-foreground { color: $fg_muted; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-new-background { color: $nav_new; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-modified-background { color: $nav_modified; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-statistics-background { color: $nav_statistics; }
+
+/* --- ER diagrams, AI chat, charts --- */
+
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-background { color: $canvas; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-lines-foreground { color: $border_strong; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-entity-regular-background { color: $overlay; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-entity-primary-background { color: $erd_primary; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-entity-association-background { color: $erd_assoc; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-entity-name-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-attributes-background { color: $inset; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-attributes-foreground { color: $fg_soft; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-notes-background { color: $erd_notes; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-notes-foreground { color: $fg; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-fk-highlighting { color: $fk_hl; }
+ColorDefinition#org-jkiss-dbeaver-erd-diagram-search-highlighting { color: $find_hl; }
+
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-1 { color: $erd_h1; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-2 { color: $erd_h2; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-3 { color: $erd_h3; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-4 { color: $erd_h4; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-5 { color: $erd_h5; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-6 { color: $erd_h6; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-headers-color-7 { color: $erd_h7; }
+
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-1 { color: $blue_mid; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-2 { color: $purple; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-3 { color: $green; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-4 { color: $orange; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-5 { color: $cyan; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-6 { color: $pink; }
+ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-7 { color: $yellow; }
+
+ColorDefinition#org-jkiss-dbeaver-ui-general-accent { color: $accent; }
+ColorDefinition#org-jkiss-dbeaver-ui-sqlPresentation-aiChat-color-prompt-background { color: $ai_bg; }
+ColorDefinition#org-jkiss-dbeaver-ui-sqlPresentation-aiChat-color-prompt-border { color: $border; }
+
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-1 { color: $blue_mid; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-2 { color: $orange; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-3 { color: $green; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-4 { color: $purple; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-5 { color: $yellow; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-6 { color: $cyan; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-7 { color: $red; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-8 { color: $blue_pale; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-9 { color: $pink; }
+ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-10 { color: $green_light; }
+
+/* --- Eclipse workbench --- */
+
+/* Eclipse creates these two in CSS and its own rules read them back */
+ColorDefinition#org-eclipse-ui-workbench-DARK_BACKGROUND { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-DARK_FOREGROUND { color: $fg; }
+
+/* selected tab = canvas, strip behind the tabs = inset */
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_BG_START { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_BG_END { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_TEXT_COLOR { color: $fg; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_BG_START { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_BG_END { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_TEXT_COLOR { color: $fg_dim; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_BG_START { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_BG_END { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_TEXT_COLOR { color: $fg_dim; }
+
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_UNSELECTED_TABS_COLOR_START { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_UNSELECTED_TABS_COLOR_END { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_UNSELECTED_TABS_COLOR_START { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_UNSELECTED_TABS_COLOR_END { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_NOFOCUS_TAB_BG_START { color: $canvas; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_NOFOCUS_TAB_BG_END { color: $canvas; }
+
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_OUTER_KEYLINE_COLOR { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_INNER_KEYLINE_COLOR { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_OUTER_KEYLINE_COLOR { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_INNER_KEYLINE_COLOR { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_OUTLINE_COLOR { color: $inset; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_OUTLINE_COLOR { color: $inset; }
+
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_SELECTED_TEXT_COLOR { color: $fg; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_UNSELECTED_TEXT_COLOR { color: $fg_dim; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_SELECTED_TEXT_COLOR { color: $fg; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_SELECTED_TEXT_COLOR { color: $fg; }
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_UNSELECTED_TEXT_COLOR { color: $fg_dim; }
+
+ColorDefinition#org-eclipse-ui-workbench-SECONDARY_BACKGROUND { color: $overlay; }
+ColorDefinition#org-eclipse-ui-workbench-LINK_COLOR { color: $accent; }
+
+/* text editor */
+ColorDefinition#org-eclipse-ui-editors-backgroundColor { color: $canvas; }
+ColorDefinition#org-eclipse-ui-editors-foregroundColor { color: $fg; }
+ColorDefinition#org-eclipse-ui-editors-currentLineColor { color: $line_hl; }
+ColorDefinition#org-eclipse-ui-editors-lineNumberRulerColor { color: $fg_subtle; }
+ColorDefinition#org-eclipse-ui-editors-printMarginColor { color: $neutral; }
+ColorDefinition#org-eclipse-ui-editors-rangeIndicatorColor { color: $border; }
+ColorDefinition#org-eclipse-ui-editors-findScope { color: $find_scope; }
+ColorDefinition#org-eclipse-ui-editors-hyperlinkColor { color: $accent; }
+ColorDefinition#org-eclipse-ui-editors-inlineAnnotationColor { color: $fg_dim; }
+ColorDefinition#org-eclipse-ui-editors-stickyLinesSeparatorColor { color: $border; }
+ColorDefinition#org-eclipse-search-ui-match-highlight { color: $find_hl; }
+
+/* tooltips, hovers, form headings, links */
+ColorDefinition#org-eclipse-ui-workbench-HOVER_BACKGROUND { color: $overlay; }
+ColorDefinition#org-eclipse-ui-workbench-HOVER_FOREGROUND { color: $fg; }
+ColorDefinition#org-eclipse-ui-workbench-INFORMATION_BACKGROUND { color: $overlay; }
+ColorDefinition#org-eclipse-ui-workbench-INFORMATION_FOREGROUND { color: $fg; }
+ColorDefinition#org-eclipse-ui-workbench-FORM_HEADING_ERROR_COLOR { color: $red; }
+ColorDefinition#org-eclipse-ui-workbench-FORM_HEADING_WARNING_COLOR { color: $yellow; }
+ColorDefinition#org-eclipse-ui-workbench-FORM_HEADING_INFO_COLOR { color: $accent; }
+ColorDefinition#org-eclipse-ui-showkeys-backgroundColor { color: $overlay; }
+ColorDefinition#org-eclipse-ui-showkeys-foregroundColor { color: $fg; }
+
+ColorDefinition#HYPERLINK_COLOR { color: $accent; }
+ColorDefinition#ACTIVE_HYPERLINK_COLOR { color: $blue_mid; }
+ColorDefinition#ERROR_COLOR { color: $red; }
+ColorDefinition#DECORATIONS_COLOR { color: $fg_dim; }
+ColorDefinition#QUALIFIER_COLOR { color: $fg_dim; }
+ColorDefinition#COUNTER_COLOR { color: $fg_subtle; }
+ColorDefinition#CONTENT_ASSIST_BACKGROUND_COLOR { color: $overlay; }
+ColorDefinition#CONTENT_ASSIST_FOREGROUND_COLOR { color: $fg; }
+
+/* compare and merge */
+ColorDefinition#ADDITION_COLOR { color: $green; }
+ColorDefinition#DELETION_COLOR { color: $red; }
+ColorDefinition#CONFLICTING_COLOR { color: $orange_mid; }
+ColorDefinition#EDITION_COLOR { color: $yellow; }
+ColorDefinition#INCOMING_COLOR { color: $blue_mid; }
+ColorDefinition#OUTGOING_COLOR { color: $purple_mid; }
+ColorDefinition#RESOLVED_COLOR { color: $green; }
+ColorDefinition#org-eclipse-jface-REVISION_NEWEST_COLOR { color: $green; }
+ColorDefinition#org-eclipse-jface-REVISION_OLDEST_COLOR { color: $border; }
+
+/* GEF expects lightest > button > darker > darkest */
+ColorDefinition#org-eclipse-gef-color-button { color: $neutral; }
+ColorDefinition#org-eclipse-gef-color-button-lightest { color: $border_strong; }
+ColorDefinition#org-eclipse-gef-color-button-darker { color: $canvas; }
+ColorDefinition#org-eclipse-gef-color-button-darkest { color: $inset; }
+ColorDefinition#org-eclipse-gef-color-line-foreground { color: $border_strong; }
+ColorDefinition#org-eclipse-gef-color-shadow { color: $inset; }
+ColorDefinition#org-eclipse-gef-color-list-background { color: $canvas; }
+ColorDefinition#org-eclipse-gef-color-list-foreground { color: $fg; }
+ColorDefinition#org-eclipse-gef-color-list-hover-background { color: $list_hover; }
+ColorDefinition#org-eclipse-gef-color-list-selected-background { color: $list_sel; }
+ColorDefinition#org-eclipse-gef-color-menu-background { color: $overlay; }
+ColorDefinition#org-eclipse-gef-color-menu-foreground { color: $fg; }
+ColorDefinition#org-eclipse-gef-color-menu-background-selected { color: $list_sel; }
+ColorDefinition#org-eclipse-gef-color-menu-foreground-selected { color: $fg; }
+ColorDefinition#org-eclipse-gef-color-title-background { color: $overlay; }
+ColorDefinition#org-eclipse-gef-color-title-foreground { color: $fg; }
+ColorDefinition#org-eclipse-gef-color-title-gradient { color: $neutral; }
+ColorDefinition#org-eclipse-gef-color-title-inactive-background { color: $inset; }
+ColorDefinition#org-eclipse-gef-color-title-inactive-foreground { color: $fg_dim; }
+ColorDefinition#org-eclipse-gef-color-title-inactive-gradient { color: $overlay; }
+ColorDefinition#org-eclipse-gef-color-tooltip-background { color: $overlay; }
+ColorDefinition#org-eclipse-gef-color-tooltip-foreground { color: $fg; }
+
+/* --- Widgets --- */
+
+Shell, Composite, ScrolledComposite, ExpandableComposite, Canvas, TabFolder,
+CLabel, Label, CoolBar, Sash, Group, Link, FilteredTree, Splitter, ViewForm,
+ScrolledPageContent, ProgressMonitorPart, WrappedPageBook, MessageLine,
+Composite > *, Composite > * > * {
+    background-color: $canvas;
+    color: $fg;
+}
+
+/* two identical stops give a flat fill; a plain colour gets a bevel on macOS.
+ * keep this after "Composite > *" */
+Button {
+    background-color: $neutral $neutral 100%;
+    color: $fg;
+}
+/* checkboxes and radios are Buttons too, a background breaks them */
+Button[style~='SWT.CHECK'], Button[style~='SWT.RADIO'],
+Button[style~='SWT.ARROW'], Button[style~='SWT.TOGGLE'] {
+    background-color: unset;
+    color: unset;
+}
+Button.disabled { color: $fg_subtle; }
+
+Combo, List, Text, Spinner, CCombo {
+    background-color: $inset;
+    color: $fg;
+}
+/* native popup, let macOS pick the text colour */
+Combo[style~='SWT.READ_ONLY'] { color: unset; }
+
+/* main toolbar and status bar */
+ToolBar, CoolBar, .MToolBar, .MToolControl, #org-eclipse-ui-main-toolbar,
+.MTrimBar, .MTrimBar Composite, .MTrimBar Canvas, .MTrimBar ToolBar {
+    background-color: $canvas;
+    color: $fg;
+}
+
+.MTrimBar *, StatusLine, StatusLine *,
+.MTrimBar CLabel, .MTrimBar Label, .MTrimBar Text, .MTrimBar Combo {
+    background-color: $canvas;
+    color: $fg;
+}
+/* needed for read-only combos in the toolbar on macOS */
+.MTrimBar, .MTrimBar Composite {
+    swt-background-mode: force;
+}
+
+/* DBeaver's filter fields */
+FilteredTree, FilteredTree Composite, FilteredTree Text,
+CustomFilteredTree Text, .MPart Text[style~='SWT.SEARCH'] {
+    background-color: $inset;
+    color: $fg;
+}
+
+Text[style~='SWT.READ_ONLY'] { background-color: $inset; color: $fg_muted; }
+Text.readOnlyConnectionUrl { background-color: $inset; color: $fg_muted; }
+Text[style~='SWT.SEARCH'], Text[style~='SWT.SEARCH'] + Label {
+    background-color: $inset;
+    color: $fg;
+}
+
+Shell Tree, Shell Table, Shell List, Table, Tree {
+    background-color: $canvas;
+    color: $fg;
+}
+
+/* column headers */
+Table, Tree, .MPart Table, .MPart Tree,
+Composite > Table, Composite > Tree, .View Table, .View Tree {
+    swt-header-background-color: $overlay;
+    swt-header-color: $fg_muted;
+    swt-lines-visible: false;
+}
+
+Hyperlink, ImageHyperlink { color: $accent; }
+ProgressIndicator { color: $accent_emph; }
+ProgressBar { background-color: $neutral; color: $accent_emph; }
+.MPartSashContainer { background-color: $inset; }
+ViewerPane, DrillDownComposite { background-color: $inset; color: $fg; }
+Label.dbeaverFormHint, .dbeaverFormHint Label, .dbeaverFormHint CLabel,
+.dbeaverFormHint StyledText {
+    color: $fg_muted;
+}
+
+/* empty editor areas would stay white */
+#org-eclipse-e4-ui-compatibility-editor Composite,
+#org-eclipse-e4-ui-compatibility-editor Composite > *,
+#org-eclipse-e4-ui-compatibility-editor Canvas,
+#org-eclipse-e4-ui-compatibility-editor Canvas > * {
+    background-color: $canvas;
+}
+
+.View Composite, .View Composite Tree, .View Composite Label, .View Group,
+.View Group Label, .View Section, .View Browser, .View WebSite, .View Link,
+.View FormText, .View Hyperlink, .View Canvas, .View FigureCanvas {
+    background-color: $canvas;
+}
+
+StyledText,
+Composite > StyledText,
+SashForm > StyledText,
+Shell [style~='SWT.DROP_DOWN'] > StyledText,
+Group > StyledText {
+    background-color: $canvas;
+    color: $fg;
+}
+
+/* --- Tabs --- */
+
+CTabFolder {
+    background-color: $inset;
+    swt-tab-height: 30px;
+    swt-simple: false;
+    swt-outer-keyline-color: $inset;
+    swt-inner-keyline-color: $inset;
+    swt-tab-outline: $inset;
+    swt-selected-tab-highlight: $border;
+    swt-unselected-hot-tab-color-background: $canvas;
+}
+CTabItem.busy { color: $fg_dim; }
+.MPartStack { background-color: $inset; color: $fg_dim; }
+
+/* coral line on the focused stack, grey on the others */
+.MPartStack {
+    swt-selected-tab-highlight: $border;
+    swt-unselected-hot-tab-color-background: $canvas;
+}
+.MPartStack.active { swt-selected-tab-highlight: $coral; }
+.MPartStack CTabFolder[style~='SWT.DOWN'][style~='SWT.BOTTOM'] {
+    swt-selected-tab-highlight: $border;
+    swt-unselected-hot-tab-color-background: $canvas;
+}
+.MPartStack.active CTabFolder[style~='SWT.DOWN'][style~='SWT.BOTTOM'] {
+    swt-selected-tab-highlight: $coral;
+    swt-unselected-hot-tab-color-background: $canvas;
+}
+.MPartStack.active CTabFolder Canvas {
+    background-color: $canvas;
+    color: $fg;
+}
+
+.MPart { background-color: $canvas; color: $fg; }
+.MPart Composite, .MPart Composite > *, .MPart Composite > * > *,
+.MPart Composite > * > * > *, .MPart CLabel, .MPart Label {
+    background-color: $canvas;
+    color: $fg;
+}
+.MPart Table, .MPart Tree, .MPart ViewForm, .MPart Browser {
+    background-color: $canvas;
+    color: $fg;
+}
+
+/* same list as Eclipse's e4-dark_partstyle.css, otherwise its greys win */
+.MPart ScrolledForm, .MPart Form, .MPart Section, .MPart FormText,
+.MPart Link, .MPart Sash, .MPart Group, .MPart SashForm,
+.MPart FilteredTree, .MPart RegistryFilteredTree, .MPart PageSiteComposite,
+.MPart DependenciesComposite, .MPart FigureCanvas, .MPart ListEditorComposite,
+.MPart ScrolledComposite, .MPart ScrolledComposite ProgressInfoItem,
+.MPart Form ScrolledPageBook, .MPart Section Tree,
+.MPart PageBook > Label, .MPart PageBook > SashForm,
+.MPart PageBook > SashForm Label, .MPart ViewForm > CLabel,
+.MPart Composite > StyledText,
+.MPart DependenciesComposite > SashForm > Section > * {
+    background-color: $canvas;
+    color: $fg;
+}
+.MPart Section > Label { background-color: $canvas; color: $fg_soft; }
+.MPart CCombo, .MPart Spinner, .MPart DatePicker, .MPart DatePicker > Text,
+.MPart ScheduleDatePicker, .MPart ScheduleDatePicker > Text,
+.MPart Text[style~='SWT.READ_ONLY'], .MPart SashForm > Text[style~='SWT.BORDER'] {
+    background-color: $inset;
+    color: $fg;
+}
+PageSiteComposite > PropertyTable { background-color: $inset; color: $fg; }
+#org-eclipse-e4-ui-compatibility-editor LayoutCanvas {
+    background-color: $canvas;
+    color: $fg;
+}
+
+/* repeat the button rules, the .MPart rules above are more specific */
+.MPart Button { background-color: $neutral $neutral 100%; color: $fg; }
+.MPart Button.disabled { color: $fg_subtle; }
+.MPart Button[style~='SWT.CHECK'], .MPart Button[style~='SWT.RADIO'] {
+    background-color: unset;
+    color: unset;
+}
+
+/* read-only multi-line text: error messages, dialog message areas */
+Text[style~='SWT.READ_ONLY'][style~='SWT.MULTI'],
+.MPart Text[style~='SWT.READ_ONLY'][style~='SWT.MULTI'] {
+    background-color: $canvas;
+    color: $fg_soft;
+}
+
+/* toolbars in a part stack sit on the canvas colour */
+.MPartStack ToolBar, .MPartStack ToolItem, .MPartStack CoolBar,
+.MPartStack > Canvas, .MPartStack > Composite > Canvas,
+CTabFolder > Composite#ToolbarComposite {
+    background-color: $canvas;
+}
+
+/* toolbars inside an editor */
+#org-eclipse-ui-editorss ToolBar, #org-eclipse-ui-editorss CoolBar,
+#org-eclipse-ui-editorss ToolItem, #org-eclipse-ui-editorss Composite > ToolBar {
+    background-color: $canvas;
+    color: $fg;
+}
+
+#org-eclipse-ui-editorss CTabFolder {
+    background-color: $inset;
+    swt-selected-tab-fill: $canvas;
+    swt-selected-highlight-top: true;
+    swt-selected-tab-highlight: $border;
+    swt-unselected-hot-tab-color-background: $canvas;
+}
+#org-eclipse-ui-editorss CTabFolder.active {
+    swt-selected-tab-highlight: $coral;
+    swt-selected-highlight-top: true;
+}
+#org-eclipse-ui-editorss CTabItem:selected { color: $fg; }
+
+/* DBeaver's tab renderer, needed for tabs coloured by connection type */
+.EditorStack, .MPartStack {
+    swt-tab-renderer: url('bundleclass://org.jkiss.dbeaver.core/org.jkiss.dbeaver.ui.e4.DBeaverCTabFolderRenderer');
+}
+#org-eclipse-ui-editorss CTabFolder.coloredByConnectionType {
+    swt-tab-renderer: url('bundleclass://org.jkiss.dbeaver.core/org.jkiss.dbeaver.ui.e4.DBeaverCTabFolderRenderer');
+    padding: 0px -1px -1px -1px;
+    swt-selected-tabs-background: '#org-eclipse-ui-workbench-ACTIVE_TAB_BG_START' '#org-eclipse-ui-workbench-ACTIVE_TAB_BG_END' 100%;
+    swt-unselected-tabs-color: '#org-eclipse-ui-workbench-INACTIVE_TAB_BG_START' '#org-eclipse-ui-workbench-INACTIVE_TAB_BG_END' 100%;
+    swt-unselected-hot-tab-color-background: '#org-eclipse-ui-workbench-ACTIVE_TAB_BG_START';
+}
+
+/* --- Forms --- */
+
+/* every form class has to be named, the engine does not match superclasses */
+Form, FormHeading, FormBody, LayoutComposite, ScrolledFormText,
+SharedScrolledComposite, FormText, ScrolledPageBook, ScrolledForm {
+    background-color: $canvas;
+    color: $fg;
+}
+Section { background-color: $canvas; color: $fg; }
+ExpandableComposite, ExpandableCompositeEx {
+    color: $fg_soft;
+    swt-titlebar-color: $fg_soft;
+    tb-toggle-color: $fg;
+    tb-toggle-hover-color: $fg;
+}
+HeapStatus { background-color: $inset; color: $fg_muted; }
+TabbedPropertyTitle { background-color: $inset; }
+TabbedPropertyTitle > CLabel { color: $fg_soft; }
+.ModifiedDragFeedback { background-color: $accent_emph; }

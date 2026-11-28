@@ -1,0 +1,6 @@
+build/
+bundle/
+feature/
+__pycache__/
+*.pyc
+.DS_Store
